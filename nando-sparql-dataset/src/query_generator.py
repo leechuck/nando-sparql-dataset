@@ -16,8 +16,8 @@ class QueryGenerator:
         if template_name == 'basic':
             select_clause = TEMPLATES['basic']['select']
             patterns = self._generate_basic_patterns(params)
-            filters = self._generate_random_filters()
-            query_body = select_clause.format(patterns=patterns + filters)
+            filters = self._generate_random_filters(var_name='?label')
+            query_body = select_clause.format(patterns=f"{patterns}\n{filters}".strip())
         elif template_name == 'advanced':
             query_body = self._generate_complex_query(params)
             
@@ -32,25 +32,25 @@ class QueryGenerator:
                 patterns.append(pattern.format(**params))
             except KeyError:
                 continue
-        return "\n".join(f"    {p} ;" for p in patterns).rstrip(';')
+        return "\n".join(f"    {p} ." for p in patterns)
     
     def _generate_complex_query(self, params: dict) -> str:
         """Generate complex query with optional features"""
         # Implement subqueries, property paths, and unions
         pass
     
-    def _generate_random_filters(self) -> list:
+    def _generate_random_filters(self, var_name: str) -> str:
         """Generate random FILTER clauses based on template"""
         filters = []
         if random.random() > 0.5:
             filters.append(TEMPLATES['complex']['filter_ops']['lang'].format(
-                lang=random.choice(['en', 'ja', 'fr'])
+                var=var_name, lang=random.choice(['en', 'ja', 'fr'])
             ))
         if random.random() > 0.5:
             filters.append(TEMPLATES['complex']['filter_ops']['regex'].format(
-                pattern='.*data.*', flags='i'
+                var=var_name, pattern='.*data.*', flags='i'
             ))
-        return filters
+        return "\n".join(f"    {f}" for f in filters)
     
     def validate_template_params(self, template_name: str, params: dict):
         """Validate required parameters for each template"""

@@ -21,9 +21,9 @@ TEMPLATES = {
         'union': "{{\n{pattern1}\n}} UNION {{\n{pattern2}\n}}",
         'subquery': "SELECT ?sub (COUNT(*) as ?count) WHERE {{\n{subquery}\n}} GROUP BY ?sub",
         'filter_ops': {
-            'lang': "FILTER(langMatches(lang(?var), '{lang}'))",
-            'regex': "FILTER regex(?var, '{pattern}', '{flags}')",
-            'comparison': "FILTER(?var {operator} {value})"
+            'lang': "FILTER(langMatches(lang({var}), '{lang}'))",
+            'regex': "FILTER regex({var}, '{pattern}', '{flags}')",
+            'comparison': "FILTER({var} {operator} {value})"
         }
     },
     
